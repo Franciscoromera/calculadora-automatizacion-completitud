@@ -6,7 +6,7 @@ Calculadora de precios interactiva para servicios de automatización empresarial
 ## Tecnología
 - HTML5 + CSS3 + JavaScript vanilla (sin frameworks)
 - Google Fonts (Inter)
-- Servidor: Python 3 `http.server` en puerto 5000
+- Servidor: Express.js (Node.js) en puerto 5000
 
 ## Estructura
 - `index.html` — Toda la aplicación (HTML, CSS, JS en un solo archivo)
@@ -26,5 +26,10 @@ Calculadora de precios interactiva para servicios de automatización empresarial
 - Links: cal.com/francisco-romera-ozlkc9 (citas), wa.me/34742068428 (WhatsApp)
 - Email: hola@completitud.com
 
+## Archivos
+- `index.html` — Toda la aplicación
+- `server.js` — Servidor Express.js estático
+- `package.json` — Dependencias Node.js (express)
+
 ## Workflow
-- `Start application`: `python3 -m http.server 5000` en puerto 5000
+- `Start application`: `node server.js` en puerto 5000
