@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcula el precio orientativo de tu proyecto de automatización con IA. Agentes WhatsApp, n8n, integraciones y más. Primera consultoría gratuita.">
+    <meta name="keywords" content="automatización IA, agente WhatsApp, n8n, calculadora precios, Completitud.ia">
+    <title>Calculadora de Automatización Empresarial — Completitud.ia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface2: #1a1a1a;
+            --surface3: #222222;
+            --accent: #22c55e;
+            --accent-dim: rgba(34,197,94,0.12);
+            --accent-border: rgba(34,197,94,0.35);
+            --text: #ffffff;
+            --text2: #94a3b8;
+            --text3: #64748b;
+            --border: #2a2a2a;
+            --border2: #333333;
+            --success: #22c55e;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #000;
+        }
+        .logo-text { font-size: 18px; font-weight: 700; color: var(--text); }
+        .logo-text span { color: var(--accent); }
+
+        .header-badge {
+            background: rgba(34,197,94,0.12);
+            border: 1px solid rgba(34,197,94,0.3);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ===== LIVE PRICE BAR ===== */
+        .price-bar {
+            position: fixed;
+            top: 65px; left: 0; right: 0;
+            z-index: 99;
+            background: rgba(17,17,17,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: opacity 0.3s;
+        }
+        .price-bar-label { font-size: 12px; color: var(--text2); }
+        .price-bar-value {
+            font-size: 18px; font-weight: 800;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+        .price-bar-range { font-size: 11px; color: var(--text3); }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 24px 80px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+        .hero-badge::before { content: "●"; font-size: 8px; }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 em { font-style: normal; color: var(--accent); }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--text2);
+            line-height: 1.7;
+            margin-bottom: 48px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-benefits {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .benefit-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            text-align: center;
+            min-width: 180px;
+            flex: 1;
+            max-width: 220px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .benefit-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+        .benefit-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+        .benefit-card strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+        .benefit-card span { font-size: 12px; color: var(--text2); }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 0 20px rgba(34,197,94,0.25);
+        }
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-1px);
+            box-shadow: 0 0 30px rgba(34,197,94,0.4);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text);
+            padding: 16px 32px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border2);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .btn-secondary:hover { border-color: var(--text2); background: var(--surface2); }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 24px; font-weight: 800; color: var(--accent); display: block; }
+        .stat-label { font-size: 13px; color: var(--text2); }
+
+        /* ===== CALCULATOR ===== */
+        .calculator-section {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 80px 24px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title h2 {
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+        .section-title p { font-size: 16px; color: var(--text2); }
+
+        /* Progress */
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .progress-label { font-size: 13px; color: var(--text2); font-weight: 500; }
+        .progress-step { font-size: 13px; color: var(--accent); font-weight: 700; }
+        .progress-bar-wrap {
+            height: 4px;
+            background: var(--border2);
+            border-radius: 4px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        /* Steps */
+        .calc-step { display: none; animation: fadeIn 0.3s ease; }
+        .calc-step.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .step-question {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+        .step-subtitle { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+
+        /* Option cards */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        .options-grid.two-col { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+        .option-card {
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px 16px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            position: relative;
+            user-select: none;
+        }
+        .option-card:hover { border-color: rgba(34,197,94,0.5); background: rgba(34,197,94,0.05); }
+        .option-card.selected {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .option-card.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 10px; right: 12px;
+            background: var(--accent);
+            color: #000;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+        }
+        .option-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+        .option-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .option-desc { font-size: 12px; color: var(--text2); line-height: 1.4; }
+        .option-price-hint { font-size: 11px; color: var(--accent); margin-top: 6px; font-weight: 600; }
+
+        /* Tooltip */
+        .tooltip-wrap { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+        .tooltip-icon {
+            width: 18px; height: 18px;
+            background: var(--border2);
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            cursor: help;
+            color: var(--text2);
+            flex-shrink: 0;
+        }
+        .tooltip-box {
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e1e1e;
+            border: 1px solid var(--border2);
+            color: var(--text2);
+            font-size: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            width: 220px;
+            line-height: 1.5;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 50;
+            white-space: normal;
+        }
+        .tooltip-icon:hover + .tooltip-box,
+        .tooltip-icon:focus + .tooltip-box { opacity: 1; }
+
+        /* Nav buttons */
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            gap: 12px;
+        }
+        .btn-nav {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s;
+        }
+        .btn-back {
+            background: transparent;
+            color: var(--text2);
+            border: 1px solid var(--border2);
+        }
+        .btn-back:hover { border-color: var(--text2); color: var(--text); }
+        .btn-next {
+            background: var(--accent);
+            color: #000;
+            margin-left: auto;
+        }
+        .btn-next:hover { background: #16a34a; transform: translateY(-1px); }
+        .btn-next:disabled { background: var(--border2); color: var(--text3); cursor: not-allowed; transform: none; }
+
+        /* ===== RESULTS ===== */
+        #results { display: none; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        @media (max-width: 640px) { .results-grid { grid-template-columns: 1fr; } }
+
+        .result-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        .result-card.highlight {
+            border-color: var(--accent-border);
+            background: linear-gradient(135deg, rgba(34,197,94,0.08) 0%, var(--surface2) 100%);
+            grid-column: 1 / -1;
+        }
+        .result-label { font-size: 13px; color: var(--text2); margin-bottom: 8px; font-weight: 500; }
+        .result-price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .result-range { font-size: 13px; color: var(--text2); }
+        .result-subtitle { font-size: 14px; color: var(--text2); margin-top: 6px; }
+
+        .roi-bar-wrap { margin-top: 16px; }
+        .roi-bar { height: 8px; background: var(--border); border-radius: 8px; overflow: hidden; }
+        .roi-fill { height: 100%; background: var(--accent); border-radius: 8px; transition: width 1.2s ease; }
+
+        /* Summary list */
+        .summary-list {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+        }
+        .summary-tag {
+            background: rgba(34,197,94,0.1);
+            border: 1px solid rgba(34,197,94,0.25);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .summary-tag::before { content: "✓"; font-weight: 900; }
+
+        .cta-row {
+            display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;
+        }
+        .cta-row .btn-primary, .cta-row .btn-secondary { flex: 1; justify-content: center; min-width: 200px; }
+
+        .legal-note {
+            font-size: 12px;
+            color: var(--text3);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px;
+            background: transparent; border: 1px solid var(--border2);
+            color: var(--text2); padding: 12px 24px; border-radius: 10px;
+            font-size: 14px; font-weight: 500;
+            cursor: pointer; margin: 24px auto 0;
+            transition: all 0.18s; width: fit-content;
+        }
+        .restart-btn:hover { border-color: var(--text2); color: var(--text); }
+
+        /* ===== KIT DIGITAL BANNER ===== */
+        .kit-banner {
+            background: linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(34,197,94,0.05) 100%);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kit-banner-icon { font-size: 32px; flex-shrink: 0; }
+        .kit-banner-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+        .kit-banner-text span { font-size: 13px; color: var(--text2); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 40px 24px;
+            text-align: center;
+        }
+        .footer-logo { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+        .footer-logo span { color: var(--accent); }
+        .footer-links {
+            display: flex; justify-content: center; flex-wrap: wrap;
+            gap: 20px; margin-bottom: 16px;
+        }
+        .footer-links a { color: var(--text2); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-copy { font-size: 12px; color: var(--text3); margin-top: 12px; }
+
+        /* ===== FLOATING BUTTONS ===== */
+        .floating-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .float-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .float-btn:hover { transform: translateY(-3px) scale(1.08); }
+
+        .float-btn-ai {
+            background: var(--accent);
+            box-shadow: 0 4px 16px rgba(34,197,94,0.4);
+        }
+        .float-btn-ai:hover { box-shadow: 0 6px 24px rgba(34,197,94,0.6); }
+
+        .float-btn-cal {
+            background: var(--accent);
+            box-shadow: 0 4px 16px rgba(34,197,94,0.4);
+        }
+        .float-btn-cal:hover { box-shadow: 0 6px 24px rgba(34,197,94,0.6); }
+
+        .float-btn-wa {
+            background: #25d366;
+            box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+        }
+        .float-btn-wa:hover { box-shadow: 0 6px 24px rgba(37,211,102,0.6); }
+
+        .float-btn svg { width: 22px; height: 22px; fill: #000; }
+        .float-btn-wa svg { fill: #fff; }
+
+        /* Tooltip on float buttons */
+        .float-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e1e1e;
+            border: 1px solid var(--border2);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        .float-btn:hover .float-tooltip { opacity: 1; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .hero { padding: 130px 16px 60px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .hero-benefits { gap: 10px; }
+            .benefit-card { max-width: 100%; }
+            .results-grid { grid-template-columns: 1fr; }
+            .result-card.highlight { grid-column: 1; }
+            .stats-bar { gap: 20px; }
+            .price-bar { font-size: 14px; flex-wrap: wrap; gap: 8px; padding: 8px 16px; }
+            .float-btn { width: 46px; height: 46px; }
+            .float-btn svg { width: 20px; height: 20px; }
+            .floating-container { gap: 10px; bottom: 16px; right: 16px; }
+        }
+
+        /* Counter animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .count-animate { animation: countUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        /* Pulse dot */
+        .pulse-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+            50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="#" class="logo">
+        <div class="logo-icon">C</div>
+        <div class="logo-text">Completitud<span>.ia</span></div>
+    </a>
+    <div class="header-badge">Consultoría gratuita incluida</div>
+</header>
+
+<!-- LIVE PRICE BAR -->
+<div class="price-bar" id="priceBar">
+    <span class="price-bar-label">Estimación en tiempo real:</span>
+    <span class="price-bar-value" id="livePriceDisplay">0 €</span>
+    <span class="price-bar-range" id="livePriceRange"></span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">Automatización Inteligente para PYMEs</div>
+    <h1>¿Cuánto cuesta automatizar tu negocio <em>con IA</em>?</h1>
+    <p>Calcula en 2 minutos el precio orientativo de tu proyecto de automatización con n8n, agentes WhatsApp, integraciones y mucho más.</p>
+    <div class="hero-benefits">
+        <div class="benefit-card">
+            <span class="benefit-icon">⚡</span>
+            <strong>Respuesta 24/7</strong>
+            <span>Sin personal adicional</span>
+        </div>
+        <div class="benefit-card">
+            <span class="benefit-icon">📈</span>
+            <strong>ROI en 1-3 meses</strong>
+            <span>Payback garantizado</span>
+        </div>
+        <div class="benefit-card">
+            <span class="benefit-icon">🔒</span>
+            <strong>Datos en tu servidor</strong>
+            <span>100% self-hosted</span>
+        </div>
+    </div>
+    <button class="btn-primary" onclick="scrollToCalc()">
+        Calcular mi precio gratis →
+    </button>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <span class="stat-number">73%</span>
+        <span class="stat-label">PYMEs ahorran 27h/semana</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">3x-10x</span>
+        <span class="stat-label">ROI medio primer año</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">12.000€</span>
+        <span class="stat-label">Kit Digital disponible</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">-80%</span>
+        <span class="stat-label">Coste APIs IA vs 2024</span>
+    </div>
+</div>
+
+<!-- CALCULATOR -->
+<section class="calculator-section" id="calculadoraSection">
+    <div class="section-title">
+        <h2>Calculadora de Precios</h2>
+        <p>Personaliza tu proyecto y obtén un presupuesto orientativo al instante</p>
+    </div>
+
+    <!-- Kit Digital Banner -->
+    <div class="kit-banner">
+        <div class="kit-banner-icon">💡</div>
+        <div class="kit-banner-text">
+            <strong>¿Sabías que puedes financiar hasta 12.000€ con el Kit Digital?</strong>
+            <span>Las PYMEs españolas pueden obtener subvenciones para proyectos de IA y automatización. Te ayudamos con la gestión.</span>
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-header">
+        <span class="progress-label" id="progressLabel">Paso 1 de 5</span>
+        <span class="progress-step" id="progressTitle">Tamaño de empresa</span>
+    </div>
+    <div class="progress-bar-wrap">
+        <div class="progress-fill" id="progressFill" style="width:20%"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="calc-step active" id="step1">
+        <div class="step-question">¿Cuántos empleados tiene tu empresa?</div>
+        <div class="step-subtitle">Esto determina el pack base y los recursos necesarios</div>
+        <div class="options-grid">
+            <div class="option-card" data-step="1" data-value="autonomo" onclick="selectSingle(this, 1)">
+                <span class="option-icon">🧑‍💻</span>
+                <div class="option-title">Autónomo / Freelance</div>
+                <div class="option-desc">1 persona</div>
+                <div class="option-price-hint">Desde 800€</div>
+            </div>
+            <div class="option-card" data-step="1" data-value="micro" onclick="selectSingle(this, 1)">
+                <span class="option-icon">🏠</span>
+                <div class="option-title">Microempresa</div>
+                <div class="option-desc">2-10 empleados</div>
+                <div class="option-price-hint">Desde 1.200€</div>
+            </div>
+            <div class="option-card" data-step="1" data-value="pyme" onclick="selectSingle(this, 1)">
+                <span class="option-icon">🏢</span>
+                <div class="option-title">PYME</div>
+                <div class="option-desc">11-50 empleados</div>
+                <div class="option-price-hint">Desde 2.500€</div>
+            </div>
+            <div class="option-card" data-step="1" data-value="mediana" onclick="selectSingle(this, 1)">
+                <span class="option-icon">🏭</span>
+                <div class="option-title">Mediana empresa</div>
+                <div class="option-desc">51-250 empleados</div>
+                <div class="option-price-hint">Desde 7.000€</div>
+            </div>
+            <div class="option-card" data-step="1" data-value="grande" onclick="selectSingle(this, 1)">
+                <span class="option-icon">🌐</span>
+                <div class="option-title">Gran empresa</div>
+                <div class="option-desc">250+ empleados</div>
+                <div class="option-price-hint">Desde 60.000€</div>
+            </div>
+        </div>
+        <div class="step-nav">
+            <button class="btn-nav btn-next" id="next1" onclick="nextStep(2)" disabled>Siguiente →</button>
+        </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="calc-step" id="step2">
+        <div class="step-question">¿Qué canales quieres automatizar?</div>
+        <div class="step-subtitle">Puedes seleccionar varios — cada canal suma al presupuesto</div>
+        <div class="options-grid two-col">
+            <div class="option-card" data-step="2" data-value="whatsapp" onclick="selectMulti(this, 2)">
+                <span class="option-icon">💬</span>
+                <div class="option-title">WhatsApp Business</div>
+                <div class="option-desc">Agente de ventas y atención 24/7</div>
+            </div>
+            <div class="option-card" data-step="2" data-value="telegram" onclick="selectMulti(this, 2)">
+                <span class="option-icon">✈️</span>
+                <div class="option-title">Telegram</div>
+                <div class="option-desc">Bot de atención y notificaciones</div>
+            </div>
+            <div class="option-card" data-step="2" data-value="email" onclick="selectMulti(this, 2)">
+                <span class="option-icon">📧</span>
+                <div class="option-title">Email Marketing</div>
+                <div class="option-desc">Secuencias y campañas automatizadas</div>
+            </div>
+            <div class="option-card" data-step="2" data-value="voz" onclick="selectMulti(this, 2)">
+                <span class="option-icon">📞</span>
+                <div class="option-title">
+                    <span class="tooltip-wrap">
+                        Llamadas de voz con IA
+                        <span class="tooltip-icon" tabindex="0">?</span>
+                        <span class="tooltip-box">Agentes de voz con Vapi + ElevenLabs. Realizan y reciben llamadas automáticamente, con voz sintética de calidad profesional.</span>
+                    </span>
+                </div>
+                <div class="option-desc">Vapi + ElevenLabs — Llamadas automáticas</div>
+            </div>
+            <div class="option-card" data-step="2" data-value="formularios" onclick="selectMulti(this, 2)">
+                <span class="option-icon">📝</span>
+                <div class="option-title">Formularios y captación de leads</div>
+                <div class="option-desc">Captación y cualificación automática</div>
+            </div>
+        </div>
+        <div class="step-nav">
+            <button class="btn-nav btn-back" onclick="nextStep(1)">← Anterior</button>
+            <button class="btn-nav btn-next" id="next2" onclick="nextStep(3)" disabled>Siguiente →</button>
+        </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="calc-step" id="step3">
+        <div class="step-question">¿Cuántos mensajes o consultas recibes al día?</div>
+        <div class="step-subtitle">Esto determina la escala del sistema y el coste de operación</div>
+        <div class="options-grid">
+            <div class="option-card" data-step="3" data-value="bajo" onclick="selectSingle(this, 3)">
+                <span class="option-icon">🌱</span>
+                <div class="option-title">Menos de 20/día</div>
+                <div class="option-desc">Volumen bajo — ideal para empezar</div>
+                <div class="option-price-hint">Multiplicador x1.0</div>
+            </div>
+            <div class="option-card" data-step="3" data-value="medio" onclick="selectSingle(this, 3)">
+                <span class="option-icon">📊</span>
+                <div class="option-title">20-50/día</div>
+                <div class="option-desc">Volumen moderado</div>
+                <div class="option-price-hint">Multiplicador x1.1</div>
+            </div>
+            <div class="option-card" data-step="3" data-value="alto" onclick="selectSingle(this, 3)">
+                <span class="option-icon">🚀</span>
+                <div class="option-title">50-200/día</div>
+                <div class="option-desc">Volumen alto — gran impacto</div>
+                <div class="option-price-hint">Multiplicador x1.25</div>
+            </div>
+            <div class="option-card" data-step="3" data-value="mucho" onclick="selectSingle(this, 3)">
+                <span class="option-icon">⚡</span>
+                <div class="option-title">Más de 200/día</div>
+                <div class="option-desc">Volumen muy alto — máximo ROI</div>
+                <div class="option-price-hint">Multiplicador x1.5</div>
+            </div>
+        </div>
+        <div class="step-nav">
+            <button class="btn-nav btn-back" onclick="nextStep(2)">← Anterior</button>
+            <button class="btn-nav btn-next" id="next3" onclick="nextStep(4)" disabled>Siguiente →</button>
+        </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="calc-step" id="step4">
+        <div class="step-question">¿Tienes herramientas que quieras conectar?</div>
+        <div class="step-subtitle">Podemos integrar tu stack existente — o empezar desde cero</div>
+        <div class="options-grid two-col">
+            <div class="option-card" data-step="4" data-value="crm" onclick="selectMulti(this, 4)">
+                <span class="option-icon">🗂️</span>
+                <div class="option-title">CRM</div>
+                <div class="option-desc">HubSpot, Salesforce, Notion...</div>
+            </div>
+            <div class="option-card" data-step="4" data-value="erp" onclick="selectMulti(this, 4)">
+                <span class="option-icon">🏗️</span>
+                <div class="option-title">ERP o sistema interno</div>
+                <div class="option-desc">Odoo, SAP, sistema propietario</div>
+            </div>
+            <div class="option-card" data-step="4" data-value="google" onclick="selectMulti(this, 4)">
+                <span class="option-icon">📊</span>
+                <div class="option-title">Google Workspace</div>
+                <div class="option-desc">Sheets, Drive, Gmail, Calendar</div>
+            </div>
+            <div class="option-card" data-step="4" data-value="ecommerce" onclick="selectMulti(this, 4)">
+                <span class="option-icon">🛒</span>
+                <div class="option-title">E-commerce</div>
+                <div class="option-desc">Shopify, WooCommerce, Prestashop</div>
+            </div>
+            <div class="option-card" data-step="4" data-value="bbdd" onclick="selectMulti(this, 4)">
+                <span class="option-icon">🗄️</span>
+                <div class="option-title">Base de datos propia</div>
+                <div class="option-desc">PostgreSQL, MySQL, MongoDB...</div>
+            </div>
+            <div class="option-card" data-step="4" data-value="ninguna" onclick="selectExclusive(this, 4)">
+                <span class="option-icon">✨</span>
+                <div class="option-title">No tengo herramientas</div>
+                <div class="option-desc">Empezamos desde cero — sin coste adicional</div>
+                <div class="option-price-hint">+0€</div>
+            </div>
+        </div>
+        <div class="step-nav">
+            <button class="btn-nav btn-back" onclick="nextStep(3)">← Anterior</button>
+            <button class="btn-nav btn-next" id="next4" onclick="nextStep(5)" disabled>Siguiente →</button>
+        </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="calc-step" id="step5">
+        <div class="step-question">¿Qué servicios adicionales necesitas?</div>
+        <div class="step-subtitle">Puedes añadir lo que necesites — todo opcional</div>
+        <div class="options-grid two-col">
+            <div class="option-card" data-step="5" data-value="vps" onclick="selectMulti(this, 5)">
+                <span class="option-icon">🖥️</span>
+                <div class="option-title">
+                    <span class="tooltip-wrap">
+                        Infraestructura VPS
+                        <span class="tooltip-icon" tabindex="0">?</span>
+                        <span class="tooltip-box">Servidor privado virtual configurado con n8n + Evolution API + pgvector. Ejecuciones ilimitadas por ~15€/mes de hosting.</span>
+                    </span>
+                </div>
+                <div class="option-desc">Stack n8n + Evolution API listo para producción</div>
+            </div>
+            <div class="option-card" data-step="5" data-value="rag" onclick="selectMulti(this, 5)">
+                <span class="option-icon">🧠</span>
+                <div class="option-title">
+                    <span class="tooltip-wrap">
+                        Base de conocimiento RAG
+                        <span class="tooltip-icon" tabindex="0">?</span>
+                        <span class="tooltip-box">Retrieval Augmented Generation: el agente IA "lee" tus documentos, manuales y catálogos para responder con información precisa de tu empresa.</span>
+                    </span>
+                </div>
+                <div class="option-desc">El agente IA aprende de tus documentos y manuales</div>
+            </div>
+            <div class="option-card" data-step="5" data-value="reportes" onclick="selectMulti(this, 5)">
+                <span class="option-icon">📈</span>
+                <div class="option-title">Panel de métricas y reportes</div>
+                <div class="option-desc">Dashboard automático con KPIs clave</div>
+            </div>
+            <div class="option-card" data-step="5" data-value="formacion" onclick="selectMulti(this, 5)">
+                <span class="option-icon">🎓</span>
+                <div class="option-title">Formación para el equipo</div>
+                <div class="option-desc">2-4 horas de sesión práctica incluida</div>
+            </div>
+            <div class="option-card" data-step="5" data-value="mantenimiento" onclick="selectMulti(this, 5)">
+                <span class="option-icon">🔧</span>
+                <div class="option-title">Mantenimiento mensual</div>
+                <div class="option-desc">Monitorización, actualizaciones y soporte</div>
+                <div class="option-price-hint">~15% del precio final/mes</div>
+            </div>
+            <div class="option-card" data-step="5" data-value="scraping" onclick="selectMulti(this, 5)">
+                <span class="option-icon">🔍</span>
+                <div class="option-title">Scraping y extracción de datos</div>
+                <div class="option-desc">Competencia, leads, datos de mercado</div>
+            </div>
+        </div>
+        <div class="step-nav">
+            <button class="btn-nav btn-back" onclick="nextStep(4)">← Anterior</button>
+            <button class="btn-nav btn-next" onclick="showResults()">Ver mi presupuesto →</button>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTS -->
+<section class="calculator-section" id="results">
+    <div class="section-title">
+        <h2>Tu presupuesto orientativo</h2>
+        <p>Basado en tus selecciones — precio final tras consultoría gratuita</p>
+    </div>
+
+    <div class="results-grid">
+        <div class="result-card highlight">
+            <div class="result-label"><span class="pulse-dot"></span> &nbsp;Inversión estimada de implementación</div>
+            <div class="result-price" id="resultPrice">0€</div>
+            <div class="result-range" id="resultRange"></div>
+            <div class="result-subtitle" id="resultPack"></div>
+        </div>
+        <div class="result-card">
+            <div class="result-label">Mantenimiento mensual estimado</div>
+            <div style="font-size:1.6rem;font-weight:800;color:var(--accent);margin:8px 0;" id="resultMantto">—</div>
+            <div class="result-subtitle">Monitorización, soporte y actualizaciones</div>
+        </div>
+        <div class="result-card">
+            <div class="result-label">ROI estimado</div>
+            <div style="font-size:1.4rem;font-weight:800;color:var(--text);margin:8px 0;" id="resultROI">—</div>
+            <div class="result-subtitle" id="resultPayback"></div>
+            <div class="roi-bar-wrap">
+                <div class="roi-bar"><div class="roi-fill" id="roiFill" style="width:0%"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-card" style="margin-bottom:20px;">
+        <div class="result-label">Tu proyecto incluye:</div>
+        <div class="summary-list" id="summaryList"></div>
+    </div>
+
+    <div class="cta-row">
+        <a href="https://cal.com/francisco-romera-ozlkc9" target="_blank" class="btn-primary">
+            📅 Agendar consultoría gratuita
+        </a>
+        <a href="https://wa.me/34742068428" target="_blank" class="btn-secondary">
+            💬 Hablar por WhatsApp
+        </a>
+    </div>
+
+    <p class="legal-note">
+        Los precios son orientativos. El precio final se determina tras la consultoría gratuita de 30 minutos.<br>
+        Primera consultoría completamente gratuita, sin compromiso alguno.
+    </p>
+
+    <button class="restart-btn" onclick="restartCalc()">↺ Volver a calcular</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">Completitud<span>.ia</span></div>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:20px;">Automatización Inteligente para tu Negocio</p>
+    <div class="footer-links">
+        <a href="mailto:hola@completitud.com">hola@completitud.com</a>
+        <a href="https://wa.me/34742068428">+34 742 068 428</a>
+        <a href="https://completitud.com" target="_blank">completitud.com</a>
+    </div>
+    <p style="font-size:13px;color:var(--accent);font-weight:600;margin-top:8px;">Primera consultoría completamente gratuita, sin compromiso</p>
+    <div class="footer-copy">© 2026 Completitud.ia · n8n self-hosted: ejecuciones ilimitadas por 10-15€/mes de infraestructura</div>
+</footer>
+
+<!-- FLOATING BUTTONS: Asistente IA | Agendar cita | WhatsApp -->
+<div class="floating-container">
+    <!-- Asistente IA -->
+    <button class="float-btn float-btn-ai" onclick="scrollToCalc()" aria-label="Asistente IA">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l4.93-1.38C8.42 21.5 10.15 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.66 0-3.21-.47-4.53-1.29l-.32-.2-3.32.93.93-3.32-.2-.32C3.47 15.21 3 13.66 3 12c0-4.96 4.04-9 9-9s9 4.04 9 9-4.04 9-9 9zm4.96-6.9c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47H8.2c-.16 0-.43.06-.65.3-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.6-.65 1.83-1.28.22-.63.22-1.17.16-1.28-.07-.11-.25-.18-.52-.32z"/>
+        </svg>
+        <span class="float-tooltip">Asistente IA</span>
+    </button>
+    <!-- Agendar cita -->
+    <a href="https://cal.com/francisco-romera-ozlkc9" target="_blank" class="float-btn float-btn-cal" aria-label="Agendar cita">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+        </svg>
+        <span class="float-tooltip">Agendar cita</span>
+    </a>
+    <!-- WhatsApp -->
+    <a href="https://wa.me/34742068428" target="_blank" class="float-btn float-btn-wa" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        <span class="float-tooltip">WhatsApp</span>
+    </a>
+</div>
+
+<script>
+    // ===== STATE =====
+    const state = {
+        step1: null,       // single selection
+        step2: [],         // multi
+        step3: null,       // single
+        step4: [],         // multi
+        step5: []          // multi
+    };
+
+    // ===== PRICE TABLES =====
+    const basePrices = { autonomo: 800, micro: 1200, pyme: 2500, mediana: 7000, grande: 60000 };
+
+    const channelPrices = {
+        whatsapp: { autonomo: 500, micro: 500, pyme: 800, mediana: 2000, grande: 5000 },
+        telegram:  { autonomo: 300, micro: 300, pyme: 500, mediana: 1500, grande: 3000 },
+        email:     { autonomo: 400, micro: 400, pyme: 700, mediana: 2000, grande: 4000 },
+        voz:       { autonomo: 1500, micro: 1500, pyme: 2500, mediana: 8000, grande: 20000 },
+        formularios:{ autonomo: 300, micro: 300, pyme: 500, mediana: 1500, grande: 3000 }
+    };
+
+    const volumeMult = { bajo: 1.0, medio: 1.1, alto: 1.25, mucho: 1.5 };
+
+    const integPrices = {
+        crm:     { autonomo: 800, micro: 800, pyme: 1500, mediana: 4000, grande: 10000 },
+        erp:     { autonomo: 1000, micro: 1000, pyme: 2000, mediana: 6000, grande: 15000 },
+        google:  { autonomo: 200, micro: 200, pyme: 400, mediana: 1000, grande: 2500 },
+        ecommerce:{ autonomo: 600, micro: 600, pyme: 1200, mediana: 3000, grande: 8000 },
+        bbdd:    { autonomo: 800, micro: 800, pyme: 1500, mediana: 4000, grande: 10000 },
+        ninguna: { autonomo: 0, micro: 0, pyme: 0, mediana: 0, grande: 0 }
+    };
+
+    const extraPrices = {
+        vps:         { autonomo: 500, micro: 500, pyme: 800, mediana: 1500, grande: 3000 },
+        rag:         { autonomo: 600, micro: 600, pyme: 1200, mediana: 3000, grande: 8000 },
+        reportes:    { autonomo: 400, micro: 400, pyme: 800, mediana: 2000, grande: 5000 },
+        formacion:   { autonomo: 300, micro: 300, pyme: 500, mediana: 1500, grande: 5000 },
+        scraping:    { autonomo: 600, micro: 600, pyme: 1200, mediana: 3000, grande: 8000 },
+        mantenimiento: null // calculated as 15% of base
+    };
+
+    const packNames = {
+        autonomo: 'Pack Starter — Autónomo',
+        micro:    'Pack Starter — Microempresa',
+        pyme:     'Pack Business — PYME',
+        mediana:  'Pack Professional — Mediana empresa',
+        grande:   'Pack Enterprise — Gran empresa'
+    };
+
+    // ===== SELECTION HELPERS =====
+    function selectSingle(el, step) {
+        document.querySelectorAll(`[data-step="${step}"]`).forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        state[`step${step}`] = el.dataset.value;
+        const btn = document.getElementById(`next${step}`);
+        if (btn) btn.disabled = false;
+        updateLivePrice();
+    }
+
+    function selectMulti(el, step) {
+        // If "ninguna" was selected, deselect it
+        const ninguna = document.querySelector(`[data-step="${step}"][data-value="ninguna"]`);
+        if (ninguna) ninguna.classList.remove('selected');
+        state[`step${step}`] = state[`step${step}`].filter(v => v !== 'ninguna');
+
+        if (el.classList.contains('selected')) {
+            el.classList.remove('selected');
+            state[`step${step}`] = state[`step${step}`].filter(v => v !== el.dataset.value);
+        } else {
+            el.classList.add('selected');
+            if (!state[`step${step}`].includes(el.dataset.value)) {
+                state[`step${step}`].push(el.dataset.value);
+            }
+        }
+        const btn = document.getElementById(`next${step}`);
+        if (btn) btn.disabled = state[`step${step}`].length === 0;
+        updateLivePrice();
+    }
+
+    function selectExclusive(el, step) {
+        // Deselect all others, select only this
+        document.querySelectorAll(`[data-step="${step}"]`).forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        state[`step${step}`] = ['ninguna'];
+        const btn = document.getElementById(`next${step}`);
+        if (btn) btn.disabled = false;
+        updateLivePrice();
+    }
+
+    // ===== CALCULATE =====
+    function calculatePrice() {
+        const empresa = state.step1 || 'micro';
+        let price = basePrices[empresa] || 0;
+
+        // Channels
+        state.step2.forEach(ch => {
+            if (channelPrices[ch]) price += channelPrices[ch][empresa] || 0;
+        });
+
+        // Volume multiplier
+        const mult = volumeMult[state.step3] || 1.0;
+        price = price * mult;
+
+        // Integrations
+        state.step4.forEach(it => {
+            if (integPrices[it]) price += integPrices[it][empresa] || 0;
+        });
+
+        // Extras (excluding maintenance)
+        state.step5.filter(s => s !== 'mantenimiento').forEach(ex => {
+            if (extraPrices[ex]) price += extraPrices[ex][empresa] || 0;
+        });
+
+        return Math.round(price);
+    }
+
+    function updateLivePrice() {
+        if (!state.step1) {
+            document.getElementById('livePriceDisplay').textContent = '—';
+            document.getElementById('livePriceRange').textContent = '';
+            return;
+        }
+        const p = calculatePrice();
+        const low = Math.round(p * 0.8);
+        const high = Math.round(p * 1.2);
+        document.getElementById('livePriceDisplay').textContent = formatEur(p);
+        document.getElementById('livePriceRange').textContent = `(entre ${formatEur(low)} y ${formatEur(high)})`;
+    }
+
+    function formatEur(n) {
+        return n.toLocaleString('es-ES') + '€';
+    }
+
+    // ===== NAVIGATION =====
+    const stepTitles = ['', 'Tamaño de empresa', 'Canales', 'Volumen', 'Integraciones', 'Servicios adicionales'];
+
+    function nextStep(n) {
+        document.querySelectorAll('.calc-step').forEach(s => s.classList.remove('active'));
+        document.getElementById(`step${n}`).classList.add('active');
+        document.getElementById('progressLabel').textContent = `Paso ${n} de 5`;
+        document.getElementById('progressTitle').textContent = stepTitles[n];
+        document.getElementById('progressFill').style.width = `${n * 20}%`;
+        document.getElementById('calculadoraSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToCalc() {
+        document.getElementById('calculadoraSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== SHOW RESULTS =====
+    function showResults() {
+        const empresa = state.step1 || 'micro';
+        const price = calculatePrice();
+        const low = Math.round(price * 0.8);
+        const high = Math.round(price * 1.2);
+
+        // Animate counter
+        document.getElementById('calculadoraSection').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+
+        const priceEl = document.getElementById('resultPrice');
+        priceEl.textContent = '0€';
+        priceEl.classList.add('count-animate');
+        let current = 0;
+        const duration = 900;
+        const steps = 40;
+        const increment = price / steps;
+        let step = 0;
+        const timer = setInterval(() => {
+            step++;
+            current = Math.round(increment * step);
+            if (current >= price || step >= steps) {
+                current = price;
+                clearInterval(timer);
+            }
+            priceEl.textContent = formatEur(current);
+        }, duration / steps);
+
+        document.getElementById('resultRange').textContent = `Rango estimado: entre ${formatEur(low)} y ${formatEur(high)}`;
+        document.getElementById('resultPack').textContent = packNames[empresa] || '';
+
+        // Maintenance
+        const hasMantto = state.step5.includes('mantenimiento');
+        const mantto = Math.round(price * 0.15);
+        document.getElementById('resultMantto').textContent = hasMantto ? `${formatEur(mantto)}/mes` : `~${formatEur(mantto)}/mes (recomendado)`;
+
+        // ROI
+        const volMap = { bajo: 10, medio: 35, alto: 125, mucho: 250 };
+        const msgs = volMap[state.step3] || 35;
+        const savedMinutesPerMsg = 5;
+        const savedMinutesDay = msgs * savedMinutesPerMsg;
+        const savedHoursMonth = Math.round((savedMinutesDay * 22) / 60);
+        const savedEurMonth = savedHoursMonth * 22;
+        const paybackMonths = savedEurMonth > 0 ? Math.ceil(price / savedEurMonth) : '—';
+
+        document.getElementById('resultROI').textContent = `${formatEur(savedEurMonth)}/mes ahorrados`;
+        document.getElementById('resultPayback').textContent =
+            savedEurMonth > 0
+                ? `Recuperas la inversión en aprox. ${paybackMonths} ${paybackMonths === 1 ? 'mes' : 'meses'} · ${savedHoursMonth}h/mes de trabajo ahorradas`
+                : 'Consulta personalizada recomendada';
+
+        // ROI bar
+        const roiPct = Math.min(100, Math.round((savedEurMonth / (price / 6)) * 100));
+        setTimeout(() => {
+            document.getElementById('roiFill').style.width = roiPct + '%';
+        }, 300);
+
+        // Summary
+        const labels = {
+            // empresa
+            autonomo: 'Autónomo', micro: 'Microempresa', pyme: 'PYME', mediana: 'Mediana empresa', grande: 'Gran empresa',
+            // channels
+            whatsapp: 'WhatsApp Business', telegram: 'Telegram', email: 'Email Marketing', voz: 'Agente de Voz IA', formularios: 'Captación de Leads',
+            // integrations
+            crm: 'CRM', erp: 'ERP/Sistema interno', google: 'Google Workspace', ecommerce: 'E-commerce', bbdd: 'Base de datos', ninguna: 'Sin integraciones',
+            // extras
+            vps: 'Infraestructura VPS', rag: 'Base de conocimiento RAG', reportes: 'Panel de métricas', formacion: 'Formación equipo', mantenimiento: 'Mantenimiento mensual', scraping: 'Scraping de datos'
+        };
+        const volLabel = { bajo: 'Volumen: <20/día', medio: 'Volumen: 20-50/día', alto: 'Volumen: 50-200/día', mucho: 'Volumen: 200+/día' };
+
+        const allSelections = [
+            state.step1,
+            ...state.step2,
+            state.step3,
+            ...state.step4,
+            ...state.step5
+        ].filter(Boolean);
+
+        const summaryEl = document.getElementById('summaryList');
+        summaryEl.innerHTML = allSelections.map(v => {
+            const lbl = volLabel[v] || labels[v] || v;
+            return `<span class="summary-tag">${lbl}</span>`;
+        }).join('');
+
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ===== RESTART =====
+    function restartCalc() {
+        // Reset state
+        state.step1 = null;
+        state.step2 = [];
+        state.step3 = null;
+        state.step4 = [];
+        state.step5 = [];
+
+        // Deselect all cards
+        document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+
+        // Reset next buttons
+        ['next1','next2','next3','next4'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.disabled = true;
+        });
+
+        document.getElementById('results').style.display = 'none';
+        document.getElementById('calculadoraSection').style.display = 'block';
+        nextStep(1);
+        updateLivePrice();
+        document.getElementById('calculadoraSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== INIT =====
+    updateLivePrice();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+# PROMPT PARA REPLIT — CALCULADORA DE PRECIOS AUTOMATIZACIÓN COMPLETITUD.IA
+
+## OBJETIVO
+Crear una calculadora de precios interactiva para servicios de automatización empresarial con IA de Completitud.ia. Debe ser una página web profesional, moderna y completamente funcional que el usuario pueda usar para calcular el precio orientativo de su proyecto de automatización.
+
+---
+
+## REFERENCIA DE ESTILO
+La empresa ya tiene una calculadora de redes sociales en https://precios.completitud.com
+Debes mantener la misma identidad visual:
+- Colores de marca: negro/gris oscuro como fondo, con acentos en morado/violeta o azul eléctrico
+- Tipografía moderna y limpia (Inter, Poppins o similar)
+- Diseño minimalista con cards redondeadas
+- Botones con gradiente o color sólido llamativo
+- Totalmente responsive (mobile-first)
+- Animaciones suaves al cambiar valores
+
+---
+
+## TECNOLOGÍA
+- HTML5 + CSS3 + JavaScript vanilla (sin frameworks)
+- Un único archivo index.html autocontenido
+- Sin dependencias externas salvo Google Fonts
+- Debe funcionar perfectamente en móvil, tablet y escritorio
+
+---
+
+## ESTRUCTURA DE LA CALCULADORA
+
+### PASO 1 — Información del negocio
+Pregunta: ¿Cuántos empleados tiene tu empresa?
+Opciones (selector visual con cards):
+- Autónomo / Freelance (1 persona)
+- Microempresa (2-10 empleados)
+- PYME (11-50 empleados)
+- Mediana empresa (51-250 empleados)
+- Gran empresa (250+ empleados)
+
+### PASO 2 — Canales de comunicación
+Pregunta: ¿Qué canales quieres automatizar?
+Opciones (multi-selección con checkboxes visuales):
+- WhatsApp Business (agente de ventas 24/7)
+- Telegram (bot de atención)
+- Email marketing automatizado
+- Llamadas de voz con IA (Vapi + ElevenLabs)
+- Formularios web y captación de leads
+
+### PASO 3 — Volumen de trabajo
+Pregunta: ¿Cuántos mensajes o consultas recibes al día aproximadamente?
+Opciones (slider o selector):
+- Menos de 20 mensajes/día
+- 20-50 mensajes/día
+- 50-200 mensajes/día
+- Más de 200 mensajes/día
+
+### PASO 4 — Integraciones necesarias
+Pregunta: ¿Tienes herramientas que quieras conectar?
+Opciones (multi-selección):
+- CRM (HubSpot, Salesforce, Notion...)
+- ERP o sistema de gestión interno
+- Google Workspace (Sheets, Drive, Gmail)
+- E-commerce (Shopify, WooCommerce...)
+- Base de datos propia
+- No tengo herramientas actuales
+
+### PASO 5 — Servicios adicionales
+Pregunta: ¿Qué más necesitas?
+Opciones (multi-selección):
+- Infraestructura VPS configurada y lista
+- Base de conocimiento con documentos (RAG)
+- Panel de métricas y reportes automáticos
+- Formación para mi equipo
+- Mantenimiento mensual incluido
+- Extracción y scraping de datos
+
+---
+
+## LÓGICA DE CÁLCULO DE PRECIOS
+
+### Precio base según tamaño de empresa:
+- Autónomo: 800€
+- Microempresa: 1.200€
+- PYME: 2.500€
+- Mediana: 7.000€
+- Gran empresa: 60.000€
+
+### Incremento por canales seleccionados:
+- WhatsApp: +500€ (micro/autónomo), +800€ (PYME), +2.000€ (mediana), +5.000€ (grande)
+- Telegram: +300€ (micro/autónomo), +500€ (PYME), +1.500€ (mediana), +3.000€ (grande)
+- Email marketing: +400€ (micro/autónomo), +700€ (PYME), +2.000€ (mediana), +4.000€ (grande)
+- Voz IA (Vapi+ElevenLabs): +1.500€ (micro), +2.500€ (PYME), +8.000€ (mediana), +20.000€ (grande)
+- Formularios/leads: +300€ (micro), +500€ (PYME), +1.500€ (mediana), +3.000€ (grande)
+
+### Multiplicador por volumen:
+- Menos de 20 msg/día: x1.0
+- 20-50 msg/día: x1.1
+- 50-200 msg/día: x1.25
+- Más de 200 msg/día: x1.5
+
+### Incremento por integraciones:
+- CRM: +800€ (micro), +1.500€ (PYME), +4.000€ (mediana), +10.000€ (grande)
+- ERP: +1.000€ (micro), +2.000€ (PYME), +6.000€ (mediana), +15.000€ (grande)
+- Google Workspace: +200€ (micro), +400€ (PYME), +1.000€ (mediana), +2.500€ (grande)
+- E-commerce: +600€ (micro), +1.200€ (PYME), +3.000€ (mediana), +8.000€ (grande)
+- Base de datos propia: +800€ (micro), +1.500€ (PYME), +4.000€ (mediana), +10.000€ (grande)
+- Sin herramientas: +0€
+
+### Incremento por servicios adicionales:
+- VPS configurado: +500€ (micro), +800€ (PYME), +1.500€ (mediana), +3.000€ (grande)
+- Base conocimiento RAG: +600€ (micro), +1.200€ (PYME), +3.000€ (mediana), +8.000€ (grande)
+- Panel de métricas: +400€ (micro), +800€ (PYME), +2.000€ (mediana), +5.000€ (grande)
+- Formación equipo: +300€ (micro), +500€ (PYME), +1.500€ (mediana), +5.000€ (grande)
+- Mantenimiento mensual: calcular como 15% del precio final/mes
+- Scraping datos: +600€ (micro), +1.200€ (PYME), +3.000€ (mediana), +8.000€ (grande)
+
+---
+
+## PANTALLA DE RESULTADOS
+
+Mostrar de forma visual y atractiva:
+
+### 1. Precio de implementación
+Mostrar rango: precio calculado -20% / precio calculado +20%
+Ejemplo: "Tu proyecto: entre 2.400€ y 3.600€"
+
+### 2. Mantenimiento mensual estimado
+Si seleccionaron mantenimiento: 15% del precio medio
+Si no: mostrar opción con precio orientativo
+
+### 3. ROI estimado
+Calcular en base al volumen de mensajes:
+- Mensajes diarios × 5 minutos de trabajo manual ahorrado = horas/mes ahorradas
+- Horas/mes × 22€/hora = ahorro mensual estimado
+- Mostrar: "Ahorro estimado: X€/mes — recuperas la inversión en X meses"
+
+### 4. Resumen visual de lo seleccionado
+Cards con checkmarks mostrando qué incluye su proyecto
+
+### 5. Llamadas a la acción (dos botones prominentes)
+- Botón 1 (principal): "Agendar consultoría gratuita" → https://cal.com/francisco-romera-ozlkc9
+- Botón 2 (secundario): "Hablar por WhatsApp" → https://wa.me/34742068428
+
+### 6. Nota legal
+"Los precios son orientativos. El precio final se determina tras la consultoría gratuita de 30 minutos."
+
+---
+
+## HEADER Y FOOTER
+
+### Header:
+- Logo texto: "Completitud.ia"
+- Subtítulo: "Calculadora de Automatización Empresarial"
+- Badge: "Consultoría gratuita incluida"
+
+### Sección antes de la calculadora:
+Título: "¿Cuánto cuesta automatizar tu negocio con IA?"
+Subtítulo: "Calcula en 2 minutos el precio orientativo de tu proyecto de automatización con n8n, agentes WhatsApp, integraciones y mucho más."
+
+Tres iconos/beneficios:
+- ⚡ Respuesta 24/7 sin personal adicional
+- 📈 ROI positivo en 1-3 meses
+- 🔒 Datos en tu propio servidor (self-hosted)
+
+### Footer:
+- "Completitud.ia — Automatización Inteligente"
+- Email: hola@completitud.com
+- WhatsApp: +34 742 068 428
+- Web: https://completitud.com
+- "Primera consultoría completamente gratuita, sin compromiso"
+
+---
+
+## DETALLES UX IMPORTANTES
+
+1. Mostrar barra de progreso (Paso 1 de 5, Paso 2 de 5...)
+2. Botones Anterior / Siguiente entre pasos
+3. El precio se actualiza en tiempo real conforme el usuario selecciona opciones (mostrar precio parcial en la esquina superior derecha o en una barra fija)
+4. Al llegar a resultados, animación de contador subiendo hasta el precio final
+5. Opción de reiniciar la calculadora
+6. Tooltip explicativo en opciones complejas (ej: "¿Qué es RAG?" con explicación breve)
+7. En móvil, las cards de selección deben ser táctiles y tener feedback visual claro
+
+---
+
+## TEXTOS CLAVE DE VENTA (incluir en la calculadora)
+
+En algún punto visible durante el proceso mostrar:
+- "El 73% de PYMEs que automatizan ahorran 27 horas semanales de media"
+- "Payback medio: 1-3 meses. ROI primer año: 3x-10x"
+- "n8n self-hosted: ejecuciones ilimitadas por 10-15€/mes de infraestructura"
+- "Kit Digital: hasta 12.000€ de subvención para tu proyecto"
+
+---
+
+## COLORES EXACTOS A USAR (ajustar según referencia de precios.completitud.com)
+Si no puedes acceder a la web de referencia, usar:
+- Fondo principal: #0a0a0a o #111111 (negro profundo)
+- Cards/superficies: #1a1a2e o #16213e (azul muy oscuro)
+- Acento principal: #7c3aed (morado vibrante) o #6366f1 (indigo)
+- Acento secundario: #06b6d4 (cyan) o #10b981 (verde esmeralda)
+- Texto principal: #ffffff
+- Texto secundario: #94a3b8
+- Bordes: #334155
+- Éxito/confirmación: #10b981
+
+---
+
+## ENTREGABLE FINAL
+Un único archivo index.html que:
+- Se pueda alojar en cualquier servidor estático
+- Funcione sin backend
+- Sea completamente autocontenido
+- Esté optimizado para SEO básico (meta tags, title, description)
+- Cargue en menos de 2 segundos
+- Tenga score 90+ en Google PageSpeed
+
+El archivo debe estar listo para subir directamente a https://automatizacion.completitud.com o similar.
